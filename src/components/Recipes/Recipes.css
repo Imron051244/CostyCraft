@@ -1,0 +1,363 @@
+/* ==============================================
+   Recipes.css — สไตล์เฉพาะสำหรับหน้าจัดการสูตรสินค้า
+   ============================================== */
+
+/* ---------- แถบเครื่องมือ: ช่องค้นหาและตัวกรอง ---------- */
+.recipes-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.recipes-filter-select {
+  min-width: 180px;
+}
+
+/* ---------- ตาราง: แถวที่คลิกได้ ---------- */
+.recipes-table tr.recipe-row {
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.recipes-table tr.recipe-row:hover td {
+  background: var(--color-blue-light);
+}
+
+.recipes-table tr.recipe-row.expanded td {
+  background: #f1f5f9;
+  border-bottom-color: transparent;
+}
+
+/* ---------- ชื่อสูตร: แสดง icon ลูกศร ---------- */
+.recipe-name-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.recipe-name-cell .chevron-icon {
+  color: var(--text-light);
+  transition: transform var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.recipe-name-cell .chevron-icon.open {
+  transform: rotate(180deg);
+}
+
+/* ---------- แถวขยาย: แสดงรายละเอียดวัตถุดิบ ---------- */
+.recipe-detail-row td {
+  padding: 0 !important;
+  background: #f8fafc !important;
+}
+
+.recipe-detail-row:hover td {
+  background: #f8fafc !important;
+}
+
+.recipe-detail-content {
+  padding: var(--spacing-md) var(--spacing-lg);
+  animation: fadeInUp 0.25s ease forwards;
+}
+
+.recipe-detail-content h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ตารางย่อย: วัตถุดิบในสูตร */
+.recipe-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.recipe-detail-table th {
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  background: #eef2f7;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.recipe-detail-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color);
+  background: transparent !important;
+}
+
+.recipe-detail-table tr:last-child td {
+  border-bottom: none;
+}
+
+.recipe-detail-table tr:hover td {
+  background: #eef2f7 !important;
+}
+
+/* แถวรวมต้นทุนในตารางย่อย */
+.recipe-detail-total td {
+  font-weight: 600;
+  padding-top: 10px;
+  border-top: 2px solid var(--border-color);
+  background: transparent !important;
+}
+
+/* ---------- Modal: ขนาดใหญ่สำหรับสูตร ---------- */
+.recipe-modal {
+  max-width: 700px !important;
+}
+
+/* ---------- Modal: แถววัตถุดิบแบบ Grid ---------- */
+.ingredient-rows-header {
+  display: grid;
+  grid-template-columns: 1.8fr 0.8fr 0.6fr 0.8fr 0.8fr 40px;
+  gap: var(--spacing-sm);
+  padding: 8px 0;
+  margin-bottom: 4px;
+}
+
+.ingredient-rows-header span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* แต่ละแถววัตถุดิบ */
+.ingredient-row {
+  display: grid;
+  grid-template-columns: 1.8fr 0.8fr 0.6fr 0.8fr 0.8fr 40px;
+  gap: var(--spacing-sm);
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f5f9;
+  animation: fadeInUp 0.2s ease forwards;
+}
+
+.ingredient-row:last-child {
+  border-bottom: none;
+}
+
+/* Input ภายในแถววัตถุดิบ (ขนาดเล็กกว่าปกติ) */
+.ingredient-row .form-control {
+  padding: 7px 10px;
+  font-size: 0.85rem;
+}
+
+.ingredient-row select.form-control {
+  padding-right: 30px;
+}
+
+/* ช่องที่อ่านอย่างเดียว */
+.ingredient-row .read-only-field {
+  padding: 7px 10px;
+  font-size: 0.85rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ปุ่มลบวัตถุดิบ */
+.ingredient-row .btn-remove {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-light);
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.ingredient-row .btn-remove:hover {
+  background: var(--color-red-light);
+  color: var(--color-red);
+}
+
+/* ---------- ปุ่มเพิ่มวัตถุดิบ ---------- */
+.btn-add-ingredient {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  margin-top: var(--spacing-sm);
+  border: 1px dashed var(--color-blue);
+  border-radius: var(--border-radius-sm);
+  background: var(--color-blue-light);
+  color: var(--color-blue);
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-add-ingredient:hover {
+  background: var(--color-blue);
+  color: var(--text-white);
+  border-color: var(--color-blue);
+}
+
+/* ---------- ยอดรวมต้นทุนใน Modal ---------- */
+.ingredient-total-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  background: var(--color-green-light);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid #a7f3d0;
+}
+
+.ingredient-total-bar .total-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ingredient-total-bar .total-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+/* ---------- Badge ประเภทวัตถุดิบ ---------- */
+.type-badge-inline {
+  display: inline-block;
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin-left: 4px;
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+.type-badge-inline.simple {
+  background: var(--color-blue-light);
+  color: var(--color-blue);
+}
+
+.type-badge-inline.mixed {
+  background: var(--color-purple-light);
+  color: var(--color-purple);
+}
+
+/* ---------- ส่วนหัว Ingredients ใน Modal ---------- */
+.ingredients-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.ingredients-section-header h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ---------- ต้นทุนในตาราง (ตัวเลข) ---------- */
+.cost-cell {
+  font-family: 'Inter', monospace;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cost-cell.total {
+  color: var(--color-green);
+  font-weight: 600;
+}
+
+/* ---------- แถบปุ่มแก้ไข/ลบ ---------- */
+.action-cell {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* ---------- กล่องยืนยันลบ ---------- */
+.confirm-delete-content {
+  text-align: center;
+  padding: var(--spacing-md) 0;
+}
+
+.confirm-delete-content p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.confirm-delete-content .recipe-name-highlight {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .recipes-toolbar-left {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .recipes-filter-select {
+    min-width: auto;
+  }
+
+  .ingredient-rows-header,
+  .ingredient-row {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
+  }
+
+  .ingredient-rows-header {
+    display: none;
+  }
+
+  .ingredient-row {
+    background: var(--bg-primary);
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    margin-bottom: var(--spacing-sm);
+    border: 1px solid var(--border-color);
+  }
+}
+
+/* ---------- การเลือกแถวตารางและปุ่ม Bulk Action ---------- */
+tr.row-selected td {
+  background-color: var(--color-blue-light) !important;
+}
+
+.bulk-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-red-light);
+  border: 1px dashed var(--color-red);
+  border-radius: var(--border-radius-sm);
+  padding: 10px 16px;
+  margin-bottom: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.bulk-actions-bar span {
+  color: #c53030;
+  font-weight: 600;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,27 @@
+/* ==============================================
+   App.css — สไตล์เฉพาะของ App Shell
+   ============================================== */
+
+/* ปุ่มเปิดเมนูบนมือถือ */
+.mobile-menu-btn {
+  display: none; /* ซ่อนบนหน้าจอใหญ่ */
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 50;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

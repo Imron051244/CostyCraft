@@ -1,0 +1,70 @@
+/* ==============================================
+   Categories.css — สไตล์เฉพาะสำหรับหน้าประเภทเมนู
+   ============================================== */
+
+/* ---------- ไอคอนหัวข้อหน้า ---------- */
+.categories .header-icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: var(--spacing-sm);
+  color: var(--color-purple);
+}
+
+/* ---------- ชื่อประเภทในตาราง ---------- */
+.category-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ---------- ปุ่มจัดการ (แก้ไข/ลบ) ---------- */
+.action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+/* ---------- Textarea ในฟอร์ม ---------- */
+textarea.form-control {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+/* ---------- เนื้อหาในกล่องยืนยันการลบ ---------- */
+.delete-confirm-content {
+  text-align: center;
+  padding: var(--spacing-md) 0;
+}
+
+.delete-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-red-light);
+  color: var(--color-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-md);
+}
+
+.delete-confirm-content p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: var(--spacing-sm);
+}
+
+.delete-confirm-content p:last-child {
+  margin-bottom: 0;
+  font-size: 0.85rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  /* ซ่อนคอลัมน์คำอธิบายบนมือถือ */
+  .categories table th:nth-child(3),
+  .categories table td:nth-child(3) {
+    display: none;
+  }
+}
